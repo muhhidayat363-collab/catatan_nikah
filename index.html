@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dana Pernikahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf2f4;--card:#fffafb;--ink:#432236;--mute:#8a6b7b;--rose:#d4809f;--rose2:#f0c9d6;--sage:#7f9f84;--line:#ecd5de;--sky:#7d9bb8;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1119;--card:#291a24;--ink:#f6e4ec;--mute:#b99aab;--rose:#e592b2;--rose2:#4a2a3b;--sage:#9dc0a2;--line:#432c3b;--sky:#9db8d2;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1119;--card:#291a24;--ink:#f6e4ec;--mute:#b99aab;--rose:#e592b2;--rose2:#4a2a3b;--sage:#9dc0a2;--line:#432c3b;--sky:#9db8d2;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Jost,system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 18px 70px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top h1{font-size:clamp(34px,7vw,52px);font-style:italic;line-height:1.05}
+.top p{margin:4px 0 0;color:var(--mute)}
+button,input,select{font:inherit;color:inherit}
+.ghost{background:none;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:6px 14px;cursor:pointer}
+.hero{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:26px;align-items:center;margin:26px 0 30px}
+.arch{position:relative;width:100%;max-width:300px;margin:0 auto}
+.arch svg{display:block;width:100%;height:auto}
+.arch .in{position:absolute;inset:34% 0 0;text-align:center}
+.arch .pct{font:italic 500 clamp(46px,10vw,64px)/1 "Cormorant Garamond",serif}
+.arch .sub{color:var(--mute);font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.stat span{display:block;color:var(--mute);font-size:13px}
+.stat b{font:600 clamp(20px,4vw,26px) "Cormorant Garamond",serif}
+.stat.wide{grid-column:1/-1;background:var(--rose2);border-color:transparent}
+.date{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;color:var(--mute)}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+section{margin-top:34px}
+section>h2{font-size:30px;margin-bottom:4px}
+.hint{color:var(--mute);margin:0 0 14px;font-size:14px}
+.group{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px 18px 12px;margin-bottom:16px}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 4px;gap:10px}
+.ghead h3{font-size:24px;font-style:italic}
+.ghead small{color:var(--mute)}
+.row{display:grid;grid-template-columns:1fr 150px 28px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.row .nm{font-weight:500}
+.meta{font-size:13px;color:var(--mute)}
+.bar{height:6px;background:var(--rose2);border-radius:9px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--rose);border-radius:9px;transition:width .5s}
+.bar i.ok{background:var(--sage)}
+.bar i.sky{background:var(--sky)}
+.row input{width:100%;text-align:right}
+.x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:20px;line-height:1;padding:2px}
+.x:hover{color:var(--rose)}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.add input,.add select{flex:1 1 150px}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:10px 20px;cursor:pointer;font-weight:500}
+.btn:hover{background:var(--rose);color:#fff}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.h{display:grid;grid-template-columns:90px 1fr auto 28px 28px;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.h .d{color:var(--mute);font-size:13px}
+.h .a{font-weight:500;color:var(--sage)}
+.empty{color:var(--mute);padding:18px 4px;font-style:italic;font-family:"Cormorant Garamond",serif;font-size:19px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.chip{background:var(--rose2);border-radius:99px;padding:6px 14px;font-size:14px}
+.chip b{font-weight:500}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:1px 9px;margin-left:8px;color:var(--mute)}
+.arow{display:grid;grid-template-columns:1fr auto 28px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.arow:first-child{border-top:0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;max-width:90vw;z-index:9;font-size:14px}
+.toast[hidden]{display:none}
+#n1,#n2{flex:1 1 120px}
+label[for=n1]{flex:1 0 100%}
+.invite{text-align:center;padding:34px 14px 26px;margin-top:6px;background:radial-gradient(ellipse at 50% 0,var(--rose2),transparent 72%);border-radius:30px}
+.invite .pre{font:italic 500 clamp(18px,4vw,26px) "Cormorant Garamond",Georgia,serif;color:var(--mute);letter-spacing:.05em}
+.invite h1{font-size:clamp(46px,13vw,96px);font-style:italic;font-weight:500;line-height:1.02;margin:8px 0 12px;overflow-wrap:anywhere}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--rose);margin:8px 0 12px}
+.orn i{display:block;width:min(90px,22vw);height:1px;background:var(--rose)}
+.dt{font:500 clamp(20px,4.6vw,30px) "Cormorant Garamond",Georgia,serif}
+.invite p{margin:6px 0 0;color:var(--mute)}
+.eform{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding:12px 4px;border-bottom:1px solid var(--line);background:var(--rose2);border-radius:14px;margin:6px 0}
+.brow{display:grid;grid-template-columns:26px 1fr auto 28px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.brow input[type=checkbox]{width:20px;height:20px;padding:0;accent-color:var(--rose)}
+.done{text-decoration:line-through;color:var(--mute)}
+.bform{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:14px}
+.foot{margin-top:40px;text-align:center;color:var(--mute);font-size:13px}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.row{grid-template-columns:1fr 120px 24px}.h{grid-template-columns:1fr auto 24px 24px}.h .d{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span></span>
+    <button class="ghost" id="theme" aria-label="Ganti tema">Tema</button>
+  </div>
+  <header class="invite">
+    <div class="pre" id="pre">Catatan dana pernikahan</div>
+    <h1 id="ttl">Menuju hari bahagia</h1>
+    <div class="orn" aria-hidden="true"><i></i><b>♡</b><i></i></div>
+    <div class="dt" id="dt"></div>
+    <p id="count">Memuat catatan…</p>
+  </header>
+
+  <div class="hero">
+    <div class="arch">
+      <svg viewBox="0 0 300 330" aria-hidden="true">
+        <path d="M30 320 V150 A120 120 0 0 1 270 150 V320" fill="none" stroke="var(--rose2)" stroke-width="14" stroke-linecap="round"/>
+        <path id="prg" d="M30 320 V150 A120 120 0 0 1 270 150 V320" fill="none" stroke="var(--rose)" stroke-width="14" stroke-linecap="round" style="transition:stroke-dashoffset .8s ease"/>
+      </svg>
+      <div class="in"><div class="pct" id="pct">0%</div><div class="sub">dana terkumpul</div></div>
+    </div>
+    <div>
+      <div class="stats">
+        <div class="stat"><span>Total target</span><b id="sT"></b></div>
+        <div class="stat"><span>Terkumpul</span><b id="sC"></b></div>
+        <div class="stat"><span>Kurang dari target</span><b id="sK"></b></div>
+        <div class="stat"><span>Sisa waktu</span><b id="sB"></b></div>
+        <div class="stat wide"><span>Saran menabung per bulan</span><b id="sS"></b></div>
+      </div>
+      <div class="date"><label for="tgl">Tanggal menikah</label><input type="date" id="tgl"></div>
+      <div class="date"><label for="n1">Nama kami</label><input type="text" id="n1" maxlength="30" placeholder="Nama mempelai 1"><span>&amp;</span><input type="text" id="n2" maxlength="30" placeholder="Nama mempelai 2"></div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Catat setoran</h2>
+    <p class="hint">Setiap kali menabung, catat untuk item apa dan uangnya disimpan di bank atau e-wallet mana.</p>
+    <div class="form">
+      <input type="date" id="fd" aria-label="Tanggal">
+      <select id="fi" aria-label="Untuk item"></select>
+      <select id="fw" aria-label="Disimpan di"></select>
+      <input type="text" id="fs" placeholder="Sumber dana (mis. gaji, orang tua)" aria-label="Sumber dana">
+      <input type="text" id="fa" data-m inputmode="numeric" placeholder="Nominal (Rp)" aria-label="Nominal">
+      <input type="text" id="fn" placeholder="Keterangan (opsional)" aria-label="Keterangan">
+      <button class="btn" id="fb">Simpan setoran</button>
+    </div>
+    <div id="hist"></div>
+  </section>
+
+  <section>
+    <h2>Uang dari mana</h2>
+    <p class="hint">Total berdasarkan kolom "Sumber dana" yang kamu isi sendiri saat mencatat setoran, misalnya gaji atau orang tua.</p>
+    <div class="group" id="srcs"></div>
+  </section>
+
+  <section>
+    <h2>Uang disimpan di mana</h2>
+    <p class="hint">Total tiap bank dan e-wallet dihitung dari setoran yang sudah dicatat.</p>
+    <div class="chips" id="chips"></div>
+    <div class="group" id="accs"></div>
+    <div class="add">
+      <input type="text" id="an" placeholder="Rekening / e-wallet lain, mis. Bank Sulselbar" aria-label="Nama rekening">
+      <select id="ak" aria-label="Jenis"><option value="Bank">Bank</option><option value="E-wallet">E-wallet</option><option value="Lainnya">Lainnya</option></select>
+      <button class="btn" id="ab">Tambah</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Daftar belanja seserahan & emas</h2>
+    <p class="hint">Catat barang yang dibeli beserta harganya. Untuk emas, isi jumlah dengan berat (gram) dan harga dengan harga per gram. Centang kalau sudah dibeli.</p>
+    <div class="bform">
+      <select id="bc" aria-label="Kategori"><option>Seserahan</option><option>Emas</option></select>
+      <input type="text" id="bn" placeholder="Nama barang" aria-label="Nama barang">
+      <input type="number" id="bq" value="1" min="0" step="any" inputmode="decimal" aria-label="Jumlah">
+      <input type="text" id="bp" data-m inputmode="numeric" placeholder="Harga satuan (Rp)" aria-label="Harga satuan">
+      <button class="btn" id="bb">Tambah barang</button>
+    </div>
+    <div class="chips" id="bchips"></div>
+    <div id="blist"></div>
+  </section>
+
+  <section>
+    <h2>Rencana biaya</h2>
+    <p class="hint">Isi target tiap item. Bilah di bawah nama menunjukkan seberapa dekat kamu ke target.</p>
+    <div id="groups"></div>
+  </section>
+
+  <div class="foot" id="foot"></div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const G=["Pernikahan","Seserahan"];
+const base=[["Pernikahan","Uang panaik"],["Pernikahan","Gedung / tempat"],["Pernikahan","Katering"],["Pernikahan","Rias & busana"],["Pernikahan","Dekorasi"],["Pernikahan","Dokumentasi"],["Pernikahan","Undangan & suvenir"],["Pernikahan","Mahar"],["Pernikahan","Administrasi KUA"],["Pernikahan","Dana tak terduga"],["Seserahan","Pakaian"],["Seserahan","Sepatu"],["Seserahan","Tas"],["Seserahan","Perhiasan"],["Seserahan","Alat salat"],["Seserahan","Kosmetik & perawatan"],["Seserahan","Makanan & buah"],["Seserahan","Peralatan rumah tangga"]];
+const preset=[["Bank",["Bank Jago","SeaBank","BCA","Mandiri","BRI","BNI","BSI","CIMB Niaga","blu by BCA"]],["E-wallet",["GoPay","OVO","DANA","ShopeePay","LinkAja"]],["Lainnya",["Tunai / celengan"]]];
+const P={};preset.forEach(([k,l])=>l.forEach(n=>P["p:"+n]={n,k}));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const $=id=>document.getElementById(id);
+const fmt=n=>n?String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,"."):"";
+const num=s=>+String(s).replace(/\D/g,"")||0;
+const rp=n=>"Rp "+(fmt(Math.abs(n))||"0");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const COL={items:"items",deps:"dep",accts:"acc",buy:"buy"};
+let S={date:"",items:[],dep:[],acc:[],buy:[]},db=null,ready=false,editId=null;
+
+/* ---------- penyimpanan: bersama (db) atau lokal ---------- */
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,4200)}
+const fail=()=>toast("Perubahan belum tersimpan. Minta pemilik halaman mengubah akses kamu menjadi Contributor atau Editor.");
+function saveLocal(){try{localStorage.setItem("dp-v2",JSON.stringify(S))}catch(e){}}
+function put(col,id,data){
+  if(db)return db.doc(col+"/"+id).set(data).catch(fail);
+  const a=S[COL[col]],i=a.findIndex(x=>x.id===id),o={id,...data};
+  i<0?a.push(o):a[i]=o;if(col==="items")a.sort((x,y)=>(x.o||0)-(y.o||0));saveLocal();render();
+}
+function del(col,id){
+  if(db)return db.doc(col+"/"+id).delete().catch(fail);
+  S[COL[col]]=S[COL[col]].filter(x=>x.id!==id);saveLocal();render();
+}
+function setCfg(p){Object.assign(S,p);if(db)db.doc("cfg/main").set({date:S.date||"",n1:S.n1||"",n2:S.n2||""}).catch(fail);else saveLocal();render()}
+const setDate=v=>setCfg({date:v});
+function seed(){base.forEach(([g,n],k)=>put("items",uid(),{g,n,t:0,o:Date.now()+k}))}
+
+async function init(){
+  try{db=window.claude?await claude.use("db"):null}catch(e){db=null}
+  if(db){
+    const err=()=>toast("Tidak bisa memuat data bersama. Coba muat ulang halaman.");
+    db.doc("cfg/main").onSnapshot(s=>{const d=s.exists?s.data():{};S.date=d.date||"";S.n1=d.n1||"";S.n2=d.n2||"";$("tgl").value=S.date;render()},err);
+    const sub=(col,key,sort)=>db.collection(col).onSnapshot(q=>{S[key]=q.docs.map(d=>({id:d.id,...d.data()})).sort(sort);ready=true;render()},err);
+    sub("items","items",(a,b)=>(a.o||0)-(b.o||0));
+    sub("deps","dep",(a,b)=>String(b.d).localeCompare(a.d));
+    sub("accts","acc",(a,b)=>(a.o||0)-(b.o||0));
+    sub("buy","buy",(a,b)=>(a.o||0)-(b.o||0));
+  }else{
+    try{const r=localStorage.getItem("dp-v2");if(r)S=JSON.parse(r)}catch(e){}
+    S.buy=S.buy||[];
+    if(!S.items.length){S.items=base.map(([g,n],k)=>({id:uid(),g,n,t:0,o:k}));saveLocal()}
+    ready=true;$("tgl").value=S.date;render();
+  }
+}
+
+/* ---------- data turunan ---------- */
+const got=id=>S.dep.filter(d=>d.i===id).reduce((a,d)=>a+d.a,0);
+const acct=id=>P[id]||(S.acc.find(a=>"c:"+a.id===id)?{n:S.acc.find(a=>"c:"+a.id===id).n,k:S.acc.find(a=>"c:"+a.id===id).k}:{n:"Rekening dihapus",k:"Lainnya"});
+const L=Math.PI*120+2*170;
+function months(){if(!S.date)return null;const t=new Date(S.date),n=new Date();return Math.max(0,(t.getFullYear()-n.getFullYear())*12+t.getMonth()-n.getMonth())}
+
+/* ---------- tampilan ---------- */
+function renderTop(){
+  const T0=S.items.reduce((a,i)=>a+(i.t||0),0),C0=S.dep.reduce((a,d)=>a+d.a,0);
+  const K0=S.items.reduce((a,i)=>a+(i.t?Math.max(0,i.t-got(i.id)):0),0);
+  const T=T0,C=C0,K=Math.max(0,T-C);
+  const nm=[S.n1,S.n2].filter(Boolean).join(" & ");
+  $("ttl").textContent=nm||"Menuju hari bahagia";document.title=nm?nm+" · Dana Pernikahan":"Dana Pernikahan";
+  $("pre").textContent=nm?"The Wedding of":"Catatan dana pernikahan";
+  $("dt").textContent=S.date?new Date(S.date+"T00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}):"";
+  if(document.activeElement!==$("n1"))$("n1").value=S.n1||"";
+  if(document.activeElement!==$("n2"))$("n2").value=S.n2||"";
+  const p=T?Math.min(1,C/T):0,m=months();
+  $("sT").textContent=rp(T);$("sC").textContent=rp(C);$("sK").textContent=rp(K);
+  $("pct").textContent=Math.round(p*100)+"%";
+  $("sB").textContent=m===null?"Atur tanggal":m+" bulan";
+  $("sS").textContent=m===null?"Atur tanggal menikah dulu":rp(m>0?K/m:K);
+  const g=$("prg");g.style.strokeDasharray=L;g.style.strokeDashoffset=L*(1-p);
+  if(S.date){const d=Math.ceil((new Date(S.date)-new Date())/864e5);
+    $("count").textContent=d>0?d+" hari lagi menuju akad":d===0?"Hari ini hari bahagiamu":"Selamat menempuh hidup baru"}
+  else $("count").textContent=ready?"Atur tanggal menikah untuk mulai menghitung mundur":"Memuat catatan…";
+}
+function groups(){
+  if(ready&&!S.items.length){$("groups").innerHTML=`<div class="empty">Belum ada item biaya. <button class="btn" data-seed="1">Isi dengan item contoh</button></div>`;return}
+  $("groups").innerHTML=G.map(g=>{
+    const its=S.items.filter(i=>i.g===g),T=its.reduce((a,i)=>a+(i.t||0),0),C=its.reduce((a,i)=>a+got(i.id),0)+got("g:"+g);
+    return `<div class="group"><div class="ghead"><h3>${g}</h3><small>${rp(C)} dari ${rp(T)}</small></div>`+(g==="Pernikahan"&&!S.items.some(i=>/panai/i.test(i.n))?`<div class="add"><button class="btn" data-pn="1">+ Tambah target uang panaik</button></div>`:"")+
+    its.map(i=>{const c=got(i.id),t=i.t||0,p=t?Math.min(100,c/t*100):0;
+      return `<div class="row"><div><div class="nm">${esc(i.n)}</div>
+      <div class="meta">${t?(c>=t?"Lunas":"Kurang "+rp(t-c)):"Target belum diisi"} · terkumpul ${rp(c)}</div>
+      <div class="bar"><i class="${t&&c>=t?"ok":""}" style="width:${p}%"></i></div></div>
+      <input type="text" inputmode="numeric" data-m value="${t?fmt(t):""}" placeholder="Target" data-t="${i.id}" aria-label="Target ${esc(i.n)}">
+      <button class="x" data-r="${i.id}" aria-label="Hapus ${esc(i.n)}">×</button></div>`}).join("")+
+    `<div class="add"><input type="text" placeholder="Tambah item ${g.toLowerCase()}" data-n="${g}"><button class="btn" data-a="${g}">Tambah</button></div></div>`}).join("");
+}
+function selects(){
+  const v=$("fi").value,w=$("fw").value;
+  if(document.activeElement===$("fi")||document.activeElement===$("fw"))return;
+  $("fi").innerHTML=G.map(g=>`<optgroup label="${g}"><option value="g:${g}">${g} (umum)</option>`+S.items.filter(i=>i.g===g).map(i=>`<option value="${i.id}">${esc(i.n)}</option>`).join("")+`</optgroup>`).join("");
+  const cust=k=>S.acc.filter(a=>a.k===k).map(a=>`<option value="c:${a.id}">${esc(a.n)}</option>`).join("");
+  $("fw").innerHTML=preset.map(([k,l])=>`<optgroup label="${k}">`+l.map(n=>`<option value="p:${esc(n)}">${esc(n)}</option>`).join("")+cust(k)+`</optgroup>`).join("");
+  if(v)$("fi").value=v;if(w)$("fw").value=w;
+}
+function accounts(){
+  const tot={};S.dep.forEach(d=>{tot[d.w||"?"]=(tot[d.w||"?"]||0)+d.a});
+  const all=S.dep.reduce((a,d)=>a+d.a,0),kinds={};
+  Object.entries(tot).forEach(([id,v])=>{const k=id==="?"?"Belum dicatat":acct(id).k;kinds[k]=(kinds[k]||0)+v});
+  $("chips").innerHTML=Object.entries(kinds).map(([k,v])=>`<span class="chip">${esc(k)} <b>${rp(v)}</b></span>`).join("");
+  const rows=Object.entries(tot).sort((a,b)=>b[1]-a[1]);
+  let h=rows.length?rows.map(([id,v])=>{const a=id==="?"?{n:"Belum dicatat",k:"Lainnya"}:acct(id);
+    return `<div class="arow"><div><span class="nm">${esc(a.n)}</span><span class="tag">${esc(a.k)}</span>
+    <div class="bar"><i class="sky" style="width:${all?v/all*100:0}%"></i></div></div><b>${rp(v)}</b><span></span></div>`}).join("")
+    :`<div class="empty">Belum ada uang yang dicatat. Pilih tempat penyimpanan saat mencatat setoran.</div>`;
+  const mine=S.acc.map(a=>`<div class="arow"><div class="meta">${esc(a.n)} (${esc(a.k)})</div><span></span><button class="x" data-ra="${a.id}" aria-label="Hapus ${esc(a.n)}">×</button></div>`).join("");
+  $("accs").innerHTML=h+(mine?`<div class="meta" style="margin-top:10px">Rekening tambahan kamu</div>${mine}`:"");
+}
+function sources(){
+  const m={};S.dep.forEach(d=>{const s=(d.s||"").trim(),k=s.toLowerCase()||"?";(m[k]=m[k]||{n:s||"Belum dicatat",v:0}).v+=d.a});
+  const all=S.dep.reduce((a,d)=>a+d.a,0),rows=Object.values(m).sort((a,b)=>b.v-a.v);
+  $("srcs").innerHTML=rows.length?rows.map(r=>`<div class="arow"><div><span class="nm">${esc(r.n)}</span><div class="bar"><i class="ok" style="width:${all?r.v/all*100:0}%"></i></div></div><b>${rp(r.v)}</b><span></span></div>`).join("")+`<div class="arow"><b>Total</b><b>${rp(all)}</b><span></span></div>`:`<div class="empty">Belum ada. Isi kolom Sumber dana saat mencatat setoran.</div>`;
+}
+function editRow(x){
+  const io=G.map(g=>`<optgroup label="${g}"><option value="g:${g}"${x.i==="g:"+g?" selected":""}>${g} (umum)</option>`+S.items.filter(i=>i.g===g).map(i=>`<option value="${i.id}"${i.id===x.i?" selected":""}>${esc(i.n)}</option>`).join("")+`</optgroup>`).join("");
+  const cu=k=>S.acc.filter(a=>a.k===k).map(a=>`<option value="c:${a.id}"${"c:"+a.id===x.w?" selected":""}>${esc(a.n)}</option>`).join("");
+  const wo=preset.map(([k,l])=>`<optgroup label="${k}">`+l.map(n=>`<option value="p:${esc(n)}"${"p:"+n===x.w?" selected":""}>${esc(n)}</option>`).join("")+cu(k)+`</optgroup>`).join("");
+  return `<div class="eform"><input type="date" data-e="d" value="${esc(x.d)}" aria-label="Tanggal"><select data-e="i" aria-label="Untuk item">${io}</select><select data-e="w" aria-label="Disimpan di">${wo}</select><input type="text" data-e="s" placeholder="Sumber dana" value="${esc(x.s||"")}" aria-label="Sumber dana"><input type="text" data-e="a" data-m inputmode="numeric" value="${fmt(x.a)}" aria-label="Nominal"><input type="text" data-e="n" placeholder="Keterangan" value="${esc(x.n||"")}" aria-label="Keterangan"><button class="btn" data-es="${x.id}">Simpan</button><button class="ghost" data-ec="1">Batal</button></div>`;
+}
+document.addEventListener("click",e=>{const D=e.target.dataset;
+  if(D.ed){editId=D.ed;render()}
+  if(D.ec){editId=null;render()}
+  if(D.es){const f=e.target.closest(".eform"),g=k=>f.querySelector(`[data-e="${k}"]`).value,a=num(g("a"));
+    if(!a){f.querySelector('[data-e="a"]').focus();return}
+    put("deps",D.es,{d:g("d")||new Date().toISOString().slice(0,10),i:g("i"),w:g("w"),s:g("s").trim(),a,n:g("n").trim()});editId=null;render()}
+});
+function hist(){
+  const d=[...S.dep].sort((a,b)=>String(b.d).localeCompare(a.d));
+  $("hist").innerHTML=d.length?d.map(x=>{if(x.id===editId)return editRow(x);const it=S.items.find(i=>i.id===x.i),w=x.w?acct(x.w).n:"";
+    return `<div class="h"><span class="d">${new Date(x.d).toLocaleDateString("id-ID",{day:"numeric",month:"short",year:"numeric"})}</span>
+    <span>${esc(it?it.n:(String(x.i).startsWith("g:")?x.i.slice(2)+" (umum)":"Item dihapus"))}<span class="d">${w?" · "+esc(w):""}${x.s?" · dari "+esc(x.s):""}${x.n?" · "+esc(x.n):""}</span></span><span class="a">+ ${rp(x.a)}</span>
+    <button class="x" data-ed="${x.id}" aria-label="Ubah setoran" title="Ubah">✎</button>
+    <button class="x" data-d="${x.id}" aria-label="Hapus setoran">×</button></div>`}).join("")
+    :`<div class="empty">Belum ada setoran. Catatan pertamamu akan muncul di sini.</div>`;
+}
+function render(){
+  renderTop();groups();selects();accounts();hist();shop();sources();
+  $("foot").textContent=db?"Catatan tersimpan bersama. Siapa pun yang kamu undang lewat tombol Bagikan dengan akses Contributor atau Editor bisa ikut mencatat.":"Mode pribadi: catatan hanya tersimpan di peramban ini."
+}
+
+function shop(){
+  const B=S.buy,sum=a=>a.reduce((x,b)=>x+b.q*b.p,0),cats=["Seserahan","Emas"];
+  $("bchips").innerHTML=cats.map(c=>`<span class="chip">${c} <b>${rp(sum(B.filter(b=>b.c===c)))}</b></span>`).join("")+`<span class="chip">Total <b>${rp(sum(B))}</b></span><span class="chip">Sudah dibeli <b>${rp(sum(B.filter(b=>b.ok)))}</b></span><span class="chip">Belum dibeli <b>${rp(sum(B.filter(b=>!b.ok)))}</b></span>`;
+  $("blist").innerHTML=B.length?cats.map(c=>{const l=B.filter(b=>b.c===c);return l.length?`<div class="group"><div class="ghead"><h3>${c}</h3><small>${rp(sum(l))}</small></div>`+l.map(b=>`<div class="brow"><input type="checkbox" ${b.ok?"checked":""} data-bk="${b.id}" aria-label="Sudah dibeli: ${esc(b.n)}"><div><div class="nm${b.ok?" done":""}">${esc(b.n)}</div><div class="meta">${b.q} ${c==="Emas"?"gram":"buah"} × ${rp(b.p)}</div></div><b>${rp(b.q*b.p)}</b><button class="x" data-bx="${b.id}" aria-label="Hapus ${esc(b.n)}">×</button></div>`).join("")+`</div>`:""}).join(""):`<div class="empty">Belum ada barang. Tambahkan seserahan atau emas pertamamu di atas.</div>`;
+}
+$("bb").onclick=()=>{const n=$("bn").value.trim(),q=+$("bq").value||1,p=num($("bp").value);
+  if(!n||!(p>0)){(n?$("bp"):$("bn")).focus();return}
+  put("buy",uid(),{c:$("bc").value,n,q,p,ok:false,o:Date.now()});$("bn").value="";$("bp").value="";$("bq").value="1"};
+document.addEventListener("click",e=>{const x=e.target.dataset.bx;if(x)del("buy",x)});
+document.addEventListener("change",e=>{const id=e.target.dataset.bk;if(id){const b=S.buy.find(v=>v.id===id);if(b){const{id:_,...r}=b;put("buy",id,{...r,ok:e.target.checked})}}});
+
+/* ---------- aksi ---------- */
+$("tgl").onchange=e=>setDate(e.target.value);
+$("n1").onchange=e=>setCfg({n1:e.target.value.trim()});
+$("n2").onchange=e=>setCfg({n2:e.target.value.trim()});
+document.addEventListener("input",e=>{const el=e.target;if(!el.hasAttribute||!el.hasAttribute("data-m"))return;
+  const pos=el.selectionStart,before=el.value.slice(0,pos).replace(/\D/g,"").length,v=fmt(num(el.value));el.value=v;
+  let c=0,i=0;for(;i<v.length&&c<before;i++)if(/\d/.test(v[i]))c++;
+  try{el.setSelectionRange(i,i)}catch(x){}});
+$("fd").value=new Date().toISOString().slice(0,10);
+$("fb").onclick=()=>{
+  const a=num($("fa").value);
+  if(!a||a<=0||!$("fi").value||!$("fd").value){$("fa").focus();return}
+  put("deps",uid(),{d:$("fd").value,i:$("fi").value,w:$("fw").value,s:$("fs").value.trim(),a,n:$("fn").value.trim()});
+  $("fa").value="";$("fn").value="";$("fs").value="";
+};
+$("ab").onclick=()=>{const n=$("an").value.trim();if(!n){$("an").focus();return}
+  put("accts",uid(),{n,k:$("ak").value,o:Date.now()});$("an").value=""};
+document.addEventListener("click",e=>{
+  const t=e.target,D=t.dataset;
+  if(D.seed)seed();
+  if(D.pn)put("items",uid(),{g:"Pernikahan",n:"Uang panaik",t:0,o:-1});
+  if(D.r&&confirm("Hapus item ini beserta setorannya?")){S.dep.filter(d=>d.i===D.r).forEach(d=>del("deps",d.id));del("items",D.r)}
+  if(D.d)del("deps",D.d);
+  if(D.ra){const used=S.dep.some(d=>d.w==="c:"+D.ra);if(used)toast("Rekening ini masih dipakai di catatan setoran.");else del("accts",D.ra)}
+  if(D.a){const inp=t.parentNode.querySelector("input"),n=inp.value.trim();if(n)put("items",uid(),{g:D.a,n,t:0,o:Date.now()});else inp.focus()}
+});
+document.addEventListener("change",e=>{
+  const id=e.target.dataset.t;
+  if(id){const it=S.items.find(i=>i.id===id);if(it){const{id:_,...r}=it;put("items",id,{...r,t:num(e.target.value)})}}
+});
+$("theme").onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dark?"light":"dark"};
+render();init();
+</script>
+</body>
+</html>
